@@ -1,138 +1,65 @@
-
 public class Main {
 
-    // Student class
-    static class Student {
-
-        // Student attributes
-        String name;
-        int age;
-        String registrationNumber;
-        String course;
-        double marks;
-
-        // 1. No-argument constructor
-        Student() {
-
-            name = "Unknown";
-            age = 0;
-            registrationNumber = "Not Assigned";
-            course = "Not Assigned";
-            marks = 0.0;
-
-        }
-
-        // 2. Parameterized constructor
-        Student(String name, int age, String registrationNumber,
-                String course, double marks) {
-
-            this.name = name;
-            this.age = age;
-            this.registrationNumber = registrationNumber;
-            this.course = course;
-            this.marks = marks;
-
-        }
-
-        // 3. Another overloaded constructor
-        Student(String name, int age, String course) {
-
-            this.name = name;
-            this.age = age;
-            this.course = course;
-            this.registrationNumber = "Pending";
-            this.marks = 0.0;
-
-        }
-
-        // Method to display student information
-        void displayDetails() {
-
-            System.out.println("\n----- STUDENT DETAILS -----");
-
-            System.out.println("Name: " + name);
-            System.out.println("Age: " + age);
-            System.out.println("Registration Number: " + registrationNumber);
-            System.out.println("Course: " + course);
-            System.out.println("Marks: " + marks);
-
-            System.out.println("---------------------------");
-
-        }
-
-        // Method to update student marks
-        void updateMarks(double newMarks) {
-
-            if (newMarks >= 0 && newMarks <= 100) {
-
-                marks = newMarks;
-                System.out.println("Marks updated successfully!");
-
-            } else {
-
-                System.out.println("Invalid marks! Enter a value between 0 and 100.");
-
-            }
-
-        }
-
-    }
-
-    // Main method
     public static void main(String[] args) {
 
-        // Creating student objects using different constructors
-
-        Student student1 = new Student();
-
-        Student student2 = new Student(
-                "Keith",
-                19,
-                "CS001",
-                "Computer Science",
-                85.5
+        // 1. Creating the first account using the parameterised constructor
+        BankAccount account1 = new BankAccount(
+            "ACC001",
+            "John Kamau",
+            "Savings",
+            15000
         );
 
-        Student student3 = new Student(
-                "John",
-                21,
-                "Information Technology"
-        );
-        Student student4 = new Student(
-                "Henry",
-                20,
-                "Computer Science"
-            
-        );
+        // 2. Creating the second account using the default constructor
+        BankAccount account2 = new BankAccount();
 
-        // Displaying student information
+        // Using setters to modify the second account's information
+        account2.setAccountNumber("ACC002");
+        account2.setAccountHolder("Mary Wanjiku");
+        account2.setAccountType("Current");
 
-        System.out.println("UNIVERSITY STUDENT MANAGEMENT SYSTEM");
+        // 3. Displaying the initial account details
+        System.out.println("INITIAL ACCOUNT INFORMATION");
 
-        student1.displayDetails();
+        account1.displayAccountDetails();
+        account2.displayAccountDetails();
 
-        student2.displayDetails();
+        // 4. Demonstrating getters
+        System.out.println("\nACCESSING ACCOUNT INFORMATION");
 
-        student3.displayDetails();
+        System.out.println("Account Holder: " + account1.getAccountHolder());
+        System.out.println("Account Number: " + account1.getAccountNumber());
+        System.out.println("Account Type: " + account1.getAccountType());
+        System.out.println("Current Balance: KSh " + account1.getBalance());
 
-        student4.displayDetails();
+        // 5. Demonstrating deposits
+        System.out.println("\nDEPOSIT TRANSACTIONS");
 
-        // Updating student marks
+        account1.deposit(5000);
+        account2.deposit(10000);
 
-        System.out.println("\nUpdating Keith's marks...");
+        // 6. Demonstrating withdrawals
+        System.out.println("\nWITHDRAWAL TRANSACTIONS");
 
-        student2.updateMarks(92.0);
+        account1.withdraw(3000);
+        account2.withdraw(2000);
 
-        // Displaying updated information
+        // 7. Handling invalid transactions
+        System.out.println("\nTESTING INVALID TRANSACTIONS");
 
-        student2.displayDetails();
+        account1.deposit(-500);
+        account2.withdraw(-1000);
 
-        // Testing invalid marks
+        // Attempting to withdraw more than the available balance
+        account1.withdraw(50000);
 
-        student2.updateMarks(150);
+        // 8. Displaying final account details
+        System.out.println("\nFINAL ACCOUNT INFORMATION");
+
+        account1.displayAccountDetails();
+        account2.displayAccountDetails();
 
     }
-
 }
 
  
